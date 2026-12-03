@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: infineupd-bot
+    runtime: python
+    plan: free
+    buildCommand: pip install .
+    startCommand: python -m infineupd.main
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: BOT_TOKEN
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: UPG_REFRESH_MINUTES
+        value: "30"
+      - key: USD_RATE_FALLBACK
+        value: "12100"
+      - key: DB_PATH
+        value: /tmp/infineupd.db

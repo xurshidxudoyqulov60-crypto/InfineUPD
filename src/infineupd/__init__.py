@@ -1,0 +1,1 @@
+"""InfineUPD Telegram bot package."""

@@ -1,0 +1,34 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "infineupd-bot"
+version = "0.1.0"
+description = "Fast PC hardware price Telegram bot (UPG.uz + Gemini AI)"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "aiogram>=3.13.0",
+    "aiosqlite>=0.20.0",
+    "google-genai>=3.5.0",
+    "httpx>=0.27.0",
+    "python-dotenv>=1.0.1",
+]
+
+[project.scripts]
+infineupd = "infineupd.main:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/infineupd"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
